@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "next-themes";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
@@ -11,16 +12,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body
-      className={`${outfit.className} bg-gradient-to-br bg-neutral-900`}
-      >
-        {children}
+    <html lang="en" suppressHydrationWarning>
+        
+      <body className={outfit.className}>
+        <ThemeProvider
+         attribute="class"         
+          defaultTheme="system"     
+          enableSystem              
+          disableTransitionOnChange 
+          >
+          {children}
+        </ThemeProvider>
       </body>
+        
     </html>
   );
 }
