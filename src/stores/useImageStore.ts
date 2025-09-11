@@ -24,7 +24,14 @@ export const createImageSlice: StateCreator<ImageSlice> = (set, get) => ({
   selectedCategory: "",
   activeQuery: "",
 
-  setSearchTerm: (term) => set({ searchTerm: term }),
+  setSearchTerm: (term) => {
+    const { selectedCategory } = get();
+    if(selectedCategory){
+      set({ activeQuery: ""})
+    }
+    
+    set({ searchTerm: term})
+  },
 
   setCategory: (category) => {
     const { selectedCategory } = get();
@@ -57,14 +64,20 @@ export const createImageSlice: StateCreator<ImageSlice> = (set, get) => ({
   },
 
   loadMore: async () => {
-    set({ loading: true });
-    try {
-      const { searchTerm, selectedCategory, page, images, activeQuery } = get();
-      const query = activeQuery || searchTerm || selectedCategory;
-      const data = await fetchMoreImages(query, page + 1);
-      set({ images: [...images, ...data], page: page + 1 });
-    } finally {
-      set({ loading: false });
-    }
-  },
+  set({ loading: true });
+  try {
+    const { searchTerm, selectedCategory, page, images, activeQuery } = get();
+    const query = activeQuery || searchTerm || selectedCategory;
+    const data = await fetchMoreImages(query, page + 1);
+
+    
+    const existingIds = new Set(images.map((img) => img.id));
+    const filtered = data.filter((img: Image) => !existingIds.has(img.id));
+
+    set({ images: [...images, ...filtered], page: page + 1 });
+  } finally {
+    set({ loading: false });
+  }
+},
+
 });
