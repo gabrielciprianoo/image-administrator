@@ -10,16 +10,13 @@ export default function Gallery() {
   const loadMore = useAppStore((s) => s.loadMore);
   const openModal = useAppStore((s) => s.openModal);
 
-  
   const photos = images.map((img) => ({
     src: img.urls.small,
-    width: img.width,   
-    height: img.height, 
+    width: img.width,
+    height: img.height,
     key: img.id,
     original: img,
   }));
-
- 
 
   return (
     <section className="max-w-6xl mx-auto px-2 sm:px-0">
@@ -34,16 +31,16 @@ export default function Gallery() {
         }
         style={{ overflow: "visible" }}
         className="w-full"
+        scrollThreshold={0.9} 
+        initialScrollY={0} 
       >
         <MasonryPhotoAlbum
           photos={photos}
           spacing={18}
           onClick={({ photo }) => openModal(photo.original)}
-          
         />
       </InfiniteScroll>
 
-      {/* Loader inicial */}
       {loading && images.length === 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
           {Array.from({ length: 12 }).map((_, i) => (
