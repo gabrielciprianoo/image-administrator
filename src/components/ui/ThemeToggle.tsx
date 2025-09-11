@@ -1,9 +1,23 @@
 "use client";
+import { useState, useEffect } from "react";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/outline";
 import { useTheme } from "next-themes";
 
 export default function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted) {
+    return (
+      <button
+        aria-hidden="true"
+        className="absolute top-6 right-6 p-2 rounded-full border border-transparent bg-transparent"
+      />
+    );
+  }
 
   return (
     <button
