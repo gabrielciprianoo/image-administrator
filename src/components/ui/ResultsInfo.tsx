@@ -1,0 +1,32 @@
+"use client";
+
+import { XMarkIcon } from "@heroicons/react/24/outline";
+
+export default function ResultsInfo({
+  searchTerm,
+  clearSearch,
+}: {
+  searchTerm: string;
+  clearSearch: () => void;
+}) {
+  return (
+    <div className="max-w-6xl mx-auto mb-6 flex items-center justify-between 
+                    bg-white/90 dark:bg-neutral-900/70 
+                    border border-neutral-200 dark:border-neutral-700 
+                    px-4 py-2 rounded-lg backdrop-blur">
+      <span className="text-sm text-neutral-700 dark:text-neutral-300">
+        Resultados para:{" "}
+        <span className="font-medium text-gray-600 dark:text-sky-50">
+          {searchTerm}
+        </span>
+      </span>
+      <button
+        onClick={clearSearch}
+        className="flex items-center gap-1 text-neutral-400 hover:text-red-500 transition"
+      >
+        <XMarkIcon className="w-4 h-4" />
+        Limpiar
+      </button>
+    </div>
+  );
+}
