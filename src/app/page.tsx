@@ -28,7 +28,6 @@ export default function Page() {
       <CategoryList />
       {searchTerm && <ResultsInfo />}
       <Gallery />
-      
     </main>
   );
 }
