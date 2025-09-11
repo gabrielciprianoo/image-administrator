@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { ImageModal } from "@/components/ui";
 
 const outfit = Outfit({ subsets: ["latin"] });
 
@@ -18,7 +19,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="bg-neutral-50 dark:bg-neutral-950">
-        <div id="modal-root"></div>
+        <ImageModal />
         <div className="fixed inset-0 -z-10 bg-gradient-to-br from-neutral-100 via-white to-neutral-200 dark:from-neutral-900 dark:via-neutral-950 dark:to-black"></div>
 
         <div className="fixed -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-gray-900/30 blur-[120px] -z-10 dark:hidden"></div>
