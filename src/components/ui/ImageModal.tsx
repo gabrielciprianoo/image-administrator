@@ -10,7 +10,6 @@ import { useAppStore } from "@/stores/store";
 export default function ImageModal() {
   const selectedImage = useAppStore((s) => s.selectedImage);
   const closeModal = useAppStore((s) => s.closeModal);
-  const toggleFavorite = useAppStore((s) => s.toggleFavorite);
   const handleDownload = (url: string) => window.open(url, "_blank");
 
  
@@ -66,12 +65,7 @@ export default function ImageModal() {
             </span>
           </div>
           <div className="flex gap-3 justify-center sm:justify-end">
-            <button
-              onClick={() => toggleFavorite(selectedImage)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-gray-700 dark:hover:text-sky-50 bg-white/70 dark:bg-neutral-800/70 shadow-sm"
-            >
-              <HeartIcon className="w-5 h-5" /> Favorito
-            </button>
+            
             <button
               onClick={() => handleDownload(selectedImage.links.download)}
               className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-medium text-neutral-700 dark:text-neutral-300 hover:text-gray-700 dark:hover:text-sky-50 bg-white/70 dark:bg-neutral-800/70 shadow-sm"
