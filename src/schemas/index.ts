@@ -1,8 +1,10 @@
-import { object, string, optional, InferOutput, number } from "valibot";
+import { object, string, optional, InferOutput, number, array } from "valibot";
 
 export const ImageSchema = object({
   id: string(),
-  alt_description: optional(string(), ""),
+  height: number(),
+  width: number(),
+  alt_description: optional(string()),
   urls: object({
     small: string(),   
     regular: string(), 
@@ -18,6 +20,10 @@ export const ImageSchema = object({
     download: string(),
   }),
 });
+
+export const ResponseImages = array(
+  ImageSchema
+)
 
 
 
