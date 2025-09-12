@@ -1,3 +1,10 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-
+.react-photo-album img{
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: 0.4rem; 
+    &:hover {
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.3);
+    }
+}
