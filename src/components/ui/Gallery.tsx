@@ -2,6 +2,7 @@
 import InfiniteScroll from "react-infinite-scroll-component";
 import { MasonryPhotoAlbum } from "react-photo-album";
 import { useAppStore } from "@/stores/store";
+import { useImageAnimation } from "@/hooks/useImageAnimation";
 import "react-photo-album/masonry.css";
 
 export default function Gallery() {
@@ -9,6 +10,8 @@ export default function Gallery() {
   const loading = useAppStore((s) => s.loading);
   const loadMore = useAppStore((s) => s.loadMore);
   const openModal = useAppStore((s) => s.openModal);
+
+  useImageAnimation(".react-photo-album--image", [images]);
 
   const photos = images.map((img) => ({
     src: img.urls.small,
@@ -31,8 +34,8 @@ export default function Gallery() {
         }
         style={{ overflow: "visible" }}
         className="w-full"
-        scrollThreshold={0.9} 
-        initialScrollY={0} 
+        scrollThreshold={0.9}
+        initialScrollY={0}
       >
         <MasonryPhotoAlbum
           photos={photos}
@@ -40,17 +43,6 @@ export default function Gallery() {
           onClick={({ photo }) => openModal(photo.original)}
         />
       </InfiniteScroll>
-
-      {loading && images.length === 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {Array.from({ length: 12 }).map((_, i) => (
-            <div
-              key={i}
-              className="animate-pulse h-56 bg-neutral-200 dark:bg-neutral-800 rounded-lg"
-            />
-          ))}
-        </div>
-      )}
     </section>
   );
 }

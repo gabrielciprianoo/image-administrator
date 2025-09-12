@@ -24,7 +24,7 @@ export default function ResultsInfo() {
       </span>
       <button
         onClick={clearSearch}
-        className="flex items-center gap-1 text-neutral-400 hover:text-red-500 transition"
+        className="flex items-center gap-1 text-neutral-400 hover:text-red-500 transition cursor-pointer"
       >
         <XMarkIcon className="w-4 h-4" />
         Limpiar
