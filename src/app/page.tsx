@@ -5,7 +5,6 @@ import {
   CategoryList,
   Gallery,
   Header,
-  ImageModal,
   ResultsInfo,
   SearchBar,
   ThemeToggle,
