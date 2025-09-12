@@ -1,14 +1,17 @@
 "use client";
-import { useEffect } from "react";
+import { DependencyList, useEffect } from "react";
 import gsap from "gsap";
 
-export function useImageAnimation(selector = ".react-photo-album--image", deps: any[] = []) {
+export function useImageAnimation(
+  selector = ".react-photo-album--image",
+  deps: DependencyList = []
+) {
   useEffect(() => {
     const elements = gsap.utils.toArray<HTMLImageElement>(selector);
 
-    if (!elements.length) return; // si no hay, salir
+    if (!elements.length) return; 
 
-    // Estado inicial
+   
     gsap.set(elements, {
       opacity: 0,
       y: 40,
@@ -29,7 +32,7 @@ export function useImageAnimation(selector = ".react-photo-album--image", deps: 
               duration: 1,
               ease: "power3.out",
             });
-            observer.unobserve(entry.target); // animar solo una vez
+            observer.unobserve(entry.target);
           }
         });
       },
